@@ -1,4 +1,4 @@
-# My Python Workshop
+# My Python Workbench
 
 Hola! Este es mi workshop, taller, salón de pruebas, lo que sea.
 
