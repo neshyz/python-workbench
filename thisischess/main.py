@@ -1,24 +1,34 @@
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+# jinja2 permite realizar plantillas desde las cuales mostrar contenido dinamicamente
+# podes retornarlas desde el backend esta bueno eso epico top tier
 from fastapi.templating import Jinja2Templates
-
+import json
 import lichess
 
+# aca inicias las templates para que busquen en la carpeta templates
 templates = Jinja2Templates(directory="templates")
 
 app = FastAPI()
 
 
-@app.get("/", response_class=HTMLResponse, include_in_schema=False)
+@app.get("/", include_in_schema=False)
 def home():
     pass
 
 @app.get("/top")
-def get_top_players():
+def get_top_players(request: Request):
     r = lichess.get("/api/player")
+    data = json.loads(r.text)
+
+    # aca retornas la respuesta con template basicamente diciendo con la template home.html responde los datos en data
+    return templates.TemplateResponse(request, "home.html", data)
+        
 
 @app.get("/puzzle")
 def get_puzzle(request: Request):
     r = lichess.get("/api/puzzle/next")
-    return templates.TemplateResponse(request, "home")
-#get_puzzle()
+    if r:
+        return 200
+    else:
+        return 404
