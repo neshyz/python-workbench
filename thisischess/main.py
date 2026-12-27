@@ -19,4 +19,4 @@ def get_top_players():
 def get_puzzle():
     r = lichess.get("/api/puzzle/next")
 
-get_puzzle()
+#get_puzzle()
