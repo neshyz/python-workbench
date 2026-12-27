@@ -1,6 +1,6 @@
 
 from fastapi import FastAPI
-from lichess import *
+import lichess
 
 
 
@@ -13,11 +13,10 @@ def home():
 
 @app.get("/top")
 def get_top_players():
-    r = api_get("/api/player")
-    if not r:
-        raise RuntimeError(f"la API respondio mal che {r.status_code}")
-    file_write_response(r)
-    
+    r = lichess.get("/api/player")
 
+@app.get("/puzzle")
+def get_puzzle():
+    r = lichess.get("/api/puzzle/next")
 
-get_top_players()
+get_puzzle()

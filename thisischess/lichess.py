@@ -10,8 +10,8 @@ from dotenv import load_dotenv
 # tendrias que setear la variable de entorno desde la cli
 load_dotenv()
 
-API_TOKEN = os.getenv("API_TOKEN", None)
-API_URL = "https://lichess.org"
+__API_TOKEN__ = os.getenv("API_TOKEN", None)
+__API_URL__ = "https://lichess.org"
 
 
 
@@ -19,7 +19,7 @@ API_URL = "https://lichess.org"
 # como por ejemplo comparar una variable con 'None' pero, segun el entorno, compararla
 # con un rango de valores, sirviendo como macro.
 # en este caso sirve para comparar con None, que es como decir: `if API_TOKEN == null`
-if not API_TOKEN:
+if not __API_TOKEN__:
     # raise es como throw en java
     # RuntimeError es una exception, hay varios tipos de exceptions, las exceptions son clases, como en java,
     # que definen posibles tipos de errores. 
@@ -27,7 +27,7 @@ if not API_TOKEN:
 
 
 # realizar una request, el proceso se queda colgado??
-r = requests.get(API_URL)
+r = requests.get(__API_URL__)
 
 
 # una comparacion booleana, en este caso, se utiliza para comparar `r` con un rango,
@@ -47,15 +47,15 @@ else:
 
 
 
-def get_content_type(r: requests.Response):
+def __get_content_type__(r: requests.Response):
     if str(r.headers.get("Content-Type")).startswith("text/html"):
         return ".html" 
     else:
         return ".json"
 
 
-def file_write_response(r: requests.Response):
-    file_name = f"responses/{time.strftime(f"%y-%m-%d-%H-%m-%S{get_content_type(r)}")}"
+def __file_write_response__(r: requests.Response):
+    file_name = f"responses/{time.strftime(f"%y-%m-%d-%H-%m-%S{__get_content_type__(r)}")}"
     with open(file_name, "w", encoding="utf-8") as file:
         if not file:
             raise RuntimeError(f"file not writable or not existent {file.name}")
@@ -63,8 +63,10 @@ def file_write_response(r: requests.Response):
 
 
 
-def api_get(endpoint: str, **kwargs: str) -> requests.Response:
-    r = requests.get(f"{API_URL}{endpoint}", kwargs)
+def get(endpoint: str, **kwargs: str) -> requests.Response:
+    r = requests.get(f"{__API_URL__}{endpoint}", kwargs)
     if not r:
         raise RuntimeWarning(f"api_get responded {r.status_code}")
+    
+    __file_write_response__(r)
     return r
