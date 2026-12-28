@@ -21,8 +21,8 @@ def get_top_players(request: Request):
     r = lichess.get("/api/player")
     data = json.loads(r.text)
 
-    # aca retornas la respuesta con template basicamente diciendo con la template home.html responde los datos en data
-    return templates.TemplateResponse(request, "home.html.j2", data)
+    # aca retornas la respuesta con template basicamente diciendo con la template responde los datos en data
+    return templates.TemplateResponse(request, "top-players.html.j2", data)
         
 
 @app.get("/puzzle")
