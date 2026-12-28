@@ -1,32 +1,25 @@
-<!DOCTYPE html>
-<html>
-    <head>
-        <title>
-            Jesse, we need to chess!
-        </title>
-    </head>
-    <body>
-        <h1>LOS MEJORES JUGADORES DE LICHESS</h1>
-        <h2>BULLET</h2>
-        {% for bullet_player in bullet %}
-        <h4>{{ bullet_player.username }} tiene un elo de {{ bullet_player.perfs.bullet.rating }} omgg</h4>
-        {% endfor %}
-        
-        <h2>BLITZ</h2>
-        {% for blitz_player in blitz %}
-        <h4>{{ blitz_player.username }} tiene un elo de {{ blitz_player.perfs.blitz.rating }} omgg</h4>
-        {% endfor %}
+{% extends "layout.html.j2" %}
+{% block content %}
+    <h1>LOS MEJORES JUGADORES DE LICHESS</h1>
+    <h2>BULLET</h2>
+    {% for bullet_player in bullet %}
+    <h4>{{ bullet_player.username }} tiene un elo de {{ bullet_player.perfs.bullet.rating }} omgg</h4>
+    {% endfor %}
+
+    <h2>BLITZ</h2>
+    {% for blitz_player in blitz %}
+    <h4>{{ blitz_player.username }} tiene un elo de {{ blitz_player.perfs.blitz.rating }} omgg</h4>
+    {% endfor %}
 
 
-        <h2>RAPID</h2>
-        {% for rapid_player in rapid %}
-        <h4>{{ rapid_player.username }} tiene un elo de {{ rapid_player.perfs.rapid.rating }} omgg</h4>
-        {% endfor %}
+    <h2>RAPID</h2>
+    {% for rapid_player in rapid %}
+    <h4>{{ rapid_player.username }} tiene un elo de {{ rapid_player.perfs.rapid.rating }} omgg</h4>
+    {% endfor %}
 
 
-        <h2>CLASSICAL</h2>
-        {% for classical_player in classical %}
-        <h4>{{ classical_player.username }} tiene un elo de {{ classical_player.perfs.classical.rating }} omgg</h4>
-        {% endfor %}
-    </body>
-</html>
+    <h2>CLASSICAL</h2>
+    {% for classical_player in classical %}
+    <h4>{{ classical_player.username }} tiene un elo de {{ classical_player.perfs.classical.rating }} omgg</h4>
+    {% endfor %}
+{% endblock content%}
