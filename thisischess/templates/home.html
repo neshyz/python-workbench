@@ -7,6 +7,8 @@
     </head>
     <body>
         <h1>Home Page</h1>
-        <p>This is my template!</p>
+        {% for bullet_player in bullet %}
+        <h2>{{ bullet_player }}</h2>
+        {% endfor %}
     </body>
 </html>
