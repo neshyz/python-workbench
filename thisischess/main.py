@@ -3,6 +3,7 @@ from fastapi import FastAPI, Request
 # jinja2 permite realizar plantillas desde las cuales mostrar contenido dinamicamente
 # podes retornarlas desde el backend esta bueno eso epico top tier
 from fastapi.templating import Jinja2Templates
+from fastapi.staticfiles import StaticFiles
 import json
 import lichess
 
@@ -10,6 +11,8 @@ import lichess
 templates = Jinja2Templates(directory="templates")
 
 app = FastAPI()
+app.mount("/static", StaticFiles(directory="static"), name="static")
+
 
 
 @app.get("/", include_in_schema=False)
