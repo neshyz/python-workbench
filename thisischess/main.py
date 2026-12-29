@@ -1,5 +1,5 @@
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Request, HTTPException, status
 # jinja2 permite realizar plantillas desde las cuales mostrar contenido dinamicamente
 # podes retornarlas desde el backend esta bueno eso epico top tier
 from fastapi.templating import Jinja2Templates
@@ -35,3 +35,29 @@ def get_puzzle(request: Request):
         return 200
     else:
         return 404
+
+@app.get("/fide/player/{player_id}")
+def fide_player(request: Request, player_id: int):
+    r = lichess.get(f"/api/fide/player/{player_id}")
+    if r:
+        print("returning r as json")
+        return r.json()
+    else:
+        print("raising exception")
+
+        data = None
+        detail = None
+        try:
+            data = json.loads(r.text)
+            detail = data['detail']
+        except json.JSONDecodeError:
+            data = {}
+            detail = "Page not found"
+
+
+
+
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail = detail)
+
+
+# TODO: fide player searching
