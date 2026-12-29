@@ -65,8 +65,6 @@ def __file_write_response__(r: requests.Response):
 
 def get(endpoint: str, **kwargs: str) -> requests.Response:
     r = requests.get(f"{__API_URL__}{endpoint}", kwargs)
-    if not r:
-        raise RuntimeWarning(f"api_get responded {r.status_code}")
-    
-    __file_write_response__(r)
+    if r:
+        __file_write_response__(r)
     return r
