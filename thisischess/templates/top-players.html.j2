@@ -1,10 +1,17 @@
 {% extends "layout.html.j2" %}
 {% block content %}
-    <h1>LOS MEJORES JUGADORES DE LICHESS</h1>
+    
+    {% set url_for_pawn = url_for("static", path='icons/pawn.png') %}
+    {% set url_for_rook = url_for("static", path='icons/rook.png')  %}
+    {% set url_for_queen = url_for("static", path='icons/queen.png') %}
+    {% set url_for_king = url_for("static", path='icons/king.png') %}
+
+    <h1>LOS MEJORES JUGADORES DE LICHESS <img src={{url_for_queen}} alt="" width=50 heigth=50></h1>
+    
 
 
     {% set lichess_user_path = "https://lichess.org/@/"%}
-
+    
 
     <h2>BULLET</h2>
 
@@ -13,7 +20,7 @@
 
         {% set players_full_path = lichess_user_path + bullet_player.id %}
         <li>
-            <a href={{players_full_path}}> {{ bullet_player.username }}</a> tiene un elo de {{ bullet_player.perfs.bullet.rating }} omgg
+            <a href={{players_full_path}}> {{ bullet_player.username }}</a> tiene un elo de {{ bullet_player.perfs.bullet.rating }} omgg <img src={{url_for_king}} alt="" width=25 heigth=25>
         </li>
         {% endfor %}
     </ol>
@@ -24,7 +31,7 @@
 
         {% set players_full_path = lichess_user_path + blitz_player.id %}
         <li>
-            <a href={{players_full_path}}>{{ blitz_player.username }}</a> tiene un elo de {{ blitz_player.perfs.blitz.rating }} omgg
+            <a href={{players_full_path}}>{{ blitz_player.username }}</a> tiene un elo de {{ blitz_player.perfs.blitz.rating }} omgg <img src={{url_for_king}} alt="" width=25 heigth=25>
         </li>
         {% endfor %}
     </ol>
@@ -36,7 +43,7 @@
         {% set players_full_path = lichess_user_path + rapid_player.id %}
 
         <li>
-            <a href={{players_full_path}}> {{ rapid_player.username }} </a> tiene un elo de {{ rapid_player.perfs.rapid.rating }} omgg
+            <a href={{players_full_path}}> {{ rapid_player.username }} </a> tiene un elo de {{ rapid_player.perfs.rapid.rating }} omgg <img src={{url_for_king}} alt="" width=25 heigth=25>
         </li>
         {% endfor %}
     </ol>
@@ -46,7 +53,7 @@
         {% for classical_player in classical %}
         <li>
             {% set players_full_path = lichess_user_path + classical_player.id %}
-            <a href={{players_full_path}}> {{ classical_player.username }} </a>tiene un elo de {{ classical_player.perfs.classical.rating }} omgg
+            <a href={{players_full_path}}> {{ classical_player.username }} </a>tiene un elo de {{ classical_player.perfs.classical.rating }} omgg <img src={{url_for_king}} alt="" width=25 heigth=25>
         </li>
         {% endfor %}
     </ol>
