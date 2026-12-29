@@ -1,32 +1,53 @@
 {% extends "layout.html.j2" %}
 {% block content %}
     <h1>LOS MEJORES JUGADORES DE LICHESS</h1>
+
+
+    {% set lichess_user_path = "https://lichess.org/@/"%}
+
+
     <h2>BULLET</h2>
 
     <ol>
         {% for bullet_player in bullet %}
-        <li>{{ bullet_player.username }} tiene un elo de {{ bullet_player.perfs.bullet.rating }} omgg</li>
+
+        {% set players_full_path = lichess_user_path + bullet_player.id %}
+        <li>
+            <a href={{players_full_path}}> {{ bullet_player.username }}</a> tiene un elo de {{ bullet_player.perfs.bullet.rating }} omgg
+        </li>
         {% endfor %}
     </ol>
     <h2>BLITZ</h2>
     
     <ol>
         {% for blitz_player in blitz %}
-        <li>{{ blitz_player.username }} tiene un elo de {{ blitz_player.perfs.blitz.rating }} omgg</li>
+
+        {% set players_full_path = lichess_user_path + blitz_player.id %}
+        <li>
+            <a href={{players_full_path}}>{{ blitz_player.username }}</a> tiene un elo de {{ blitz_player.perfs.blitz.rating }} omgg
+        </li>
         {% endfor %}
     </ol>
 
     <h2>RAPID</h2>
     <ol>
         {% for rapid_player in rapid %}
-        <li>{{ rapid_player.username }} tiene un elo de {{ rapid_player.perfs.rapid.rating }} omgg</li>
+        
+        {% set players_full_path = lichess_user_path + rapid_player.id %}
+
+        <li>
+            <a href={{players_full_path}}> {{ rapid_player.username }} </a> tiene un elo de {{ rapid_player.perfs.rapid.rating }} omgg
+        </li>
         {% endfor %}
     </ol>
 
     <h2>CLASSICAL</h2>
     <ol>
         {% for classical_player in classical %}
-        <li>{{ classical_player.username }} tiene un elo de {{ classical_player.perfs.classical.rating }} omgg</li>
+        <li>
+            {% set players_full_path = lichess_user_path + classical_player.id %}
+            <a href={{players_full_path}}> {{ classical_player.username }} </a>tiene un elo de {{ classical_player.perfs.classical.rating }} omgg
+        </li>
         {% endfor %}
     </ol>
 {% endblock content%}
