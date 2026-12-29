@@ -2,24 +2,31 @@
 {% block content %}
     <h1>LOS MEJORES JUGADORES DE LICHESS</h1>
     <h2>BULLET</h2>
-    {% for bullet_player in bullet %}
-    <h4>{{ bullet_player.username }} tiene un elo de {{ bullet_player.perfs.bullet.rating }} omgg</h4>
-    {% endfor %}
 
+    <ol>
+        {% for bullet_player in bullet %}
+        <li>{{ bullet_player.username }} tiene un elo de {{ bullet_player.perfs.bullet.rating }} omgg</li>
+        {% endfor %}
+    </ol>
     <h2>BLITZ</h2>
-    {% for blitz_player in blitz %}
-    <h4>{{ blitz_player.username }} tiene un elo de {{ blitz_player.perfs.blitz.rating }} omgg</h4>
-    {% endfor %}
-
+    
+    <ol>
+        {% for blitz_player in blitz %}
+        <li>{{ blitz_player.username }} tiene un elo de {{ blitz_player.perfs.blitz.rating }} omgg</li>
+        {% endfor %}
+    </ol>
 
     <h2>RAPID</h2>
-    {% for rapid_player in rapid %}
-    <h4>{{ rapid_player.username }} tiene un elo de {{ rapid_player.perfs.rapid.rating }} omgg</h4>
-    {% endfor %}
-
+    <ol>
+        {% for rapid_player in rapid %}
+        <li>{{ rapid_player.username }} tiene un elo de {{ rapid_player.perfs.rapid.rating }} omgg</li>
+        {% endfor %}
+    </ol>
 
     <h2>CLASSICAL</h2>
-    {% for classical_player in classical %}
-    <h4>{{ classical_player.username }} tiene un elo de {{ classical_player.perfs.classical.rating }} omgg</h4>
-    {% endfor %}
+    <ol>
+        {% for classical_player in classical %}
+        <li>{{ classical_player.username }} tiene un elo de {{ classical_player.perfs.classical.rating }} omgg</li>
+        {% endfor %}
+    </ol>
 {% endblock content%}
