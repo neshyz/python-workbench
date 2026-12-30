@@ -2,10 +2,21 @@
     // Cada carpeta es un proyecto independiente: su intérprete de Python
     // se define en <proyecto>/.vscode/settings.json
     "folders": [
-        { "path": "thisischess" },
-        { "path": "fastapi" },
-        { "path": "ip-lookup" },
-        { "path": "typehints" }
+        {
+            "path": "thisischess"
+        },
+        {
+            "path": "fastapi"
+        },
+        {
+            "path": "ip-lookup"
+        },
+        {
+            "path": "typehints"
+        },
+        {
+            "path": "forum"
+        }
     ],
     "settings": {
         // El repositorio git está en la carpeta padre de los proyectos
