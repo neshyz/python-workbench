@@ -1,0 +1,28 @@
+{% extends "layout.html.j2" %}
+
+{% block content %}
+
+<h1> {{ name }} <img src={{photo.small}} alt="" width=50 heigth=50> </h2>
+
+
+{% if gender == "M" %}
+{% set full_gender = "Hombre" %}
+{% elif gender == 'F' %}
+{% set full_gender = "Mujer" %}
+{% else %}
+{% set full_gender = "Licuadora" %}
+{% endif %}
+
+<p>Gender: {{full_gender}}</p>
+<p>Nacimiento: {{year}}</p>
+<p>Titulo: {{title}}</p>
+<h2>ELOS:</h2>
+<ul>
+    <li>BLITZ: {{blitz}}</li>
+    <li>RAPID: {{rapid}}</li>
+    <li>STANDARD: {{standard}}</li>
+</ul>
+
+
+
+{% endblock content %}

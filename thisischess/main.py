@@ -31,7 +31,7 @@ def get_top_players(request: Request):
     return templates.TemplateResponse(request, "top-players.html.j2", data)
         
 
-@app.get("/puzzle")
+@app.get("/api/puzzle")
 def get_puzzle(request: Request):
     r = lichess.get("/api/puzzle/next")
     if r:
@@ -43,11 +43,9 @@ def get_puzzle(request: Request):
 def fide_player(request: Request, player_id: int):
     r = lichess.get(f"/api/fide/player/{player_id}")
     if r:
-        print("returning r as json")
-        return r.json()
+        data = json.loads(r.text)
+        return templates.TemplateResponse(request, "player.html.j2", data)
     else:
-        print("raising exception")
-
         data = None
         detail = None
         try:
@@ -56,10 +54,6 @@ def fide_player(request: Request, player_id: int):
         except json.JSONDecodeError:
             data = {}
             detail = "Page not found"
-
-
-
-
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail = detail)
 
 
