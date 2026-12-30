@@ -4,6 +4,9 @@ from fastapi import FastAPI, Request, HTTPException, status
 # podes retornarlas desde el backend esta bueno eso epico top tier
 from fastapi.templating import Jinja2Templates
 from fastapi.staticfiles import StaticFiles
+from fastapi.responses import JSONResponse
+from fastapi.exceptions import RequestValidationError
+from starlette.exceptions import HTTPException as SHTTPException
 import json
 import lichess
 
@@ -61,3 +64,49 @@ def fide_player(request: Request, player_id: int):
 
 
 # TODO: fide player searching
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+'''
+    exception handlers: todo error que ocurra se llama a este callback y lo podemos interceptar, es como si fuera
+    un hook, en lugar de que el mismo `starlette` se haga cargo, nosotros nos hacemos cargo y le mostramos
+    al usuario un html coso
+
+    `starlette` es con lo que está construido fastapi, son building blocks encima de mas building blocks, basicamente
+    como funciona la CS.
+'''
+@app.exception_handler(SHTTPException)
+def general_http_exception_handler(request: Request, exception: SHTTPException):
+        message = (
+            exception.detail
+            if exception.detail
+            else "Ocurrio un error. XD"
+        )
+
+        if request.url.path.startswith("/api"):
+            return JSONResponse(
+                status_code=exception.status_code,
+                content={"detail": message}
+            )
+        else:
+            return templates.TemplateResponse(
+                request,
+                "error.html.j2",
+                {
+                    "status_code": exception.status_code,
+                    "title": exception.status_code,
+                    "message": message
+                },
+                status_code=exception.status_code
+            )
