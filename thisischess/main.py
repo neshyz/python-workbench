@@ -104,3 +104,41 @@ def general_http_exception_handler(request: Request, exception: SHTTPException):
                 },
                 status_code=exception.status_code
             )
+
+
+'''
+    exception handler:  RequestValidationError
+
+    este tipo de error que cazamos es distinto, a ver si consigo comparar:
+
+    - SHTTPException:  si llamas a `/fide/player/1` y el player no existe, salta ese callback
+    - RequestValidationError:  si llamas a `/fide/player/kgmfkgmfsgkm` saltaria ESTE callback
+
+    osea la diferencia sería, `StarletteHTTPException` saltará cuando una consulta está validada pero el contenido al que
+    se intenta acceder o la consulta es inválida?
+
+    O sea el error es distinto, porque `/fide/player/mhodgmhdgokmh` directamente es una consulta rota.
+
+    Por eso se llama `ValidationError`. Es un error de validación. La consulta te pedía un integer, pasaste un string.
+    
+     
+'''
+
+@app.exception_handler(RequestValidationError)
+def validation_exception_handler(request: Request, exception: RequestValidationError):
+        if request.url.path.startswith("/api"):
+            return JSONResponse(
+                status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+                content={"detail": exception.errors()}
+            )
+        else:
+            return templates.TemplateResponse(
+                request,
+                "error.html.j2",
+                {
+                    "status_code": status.HTTP_422_UNPROCESSABLE_CONTENT,
+                    "title": status.HTTP_422_UNPROCESSABLE_CONTENT,
+                    "message": "Request invalida XDDD"
+                },
+                status_code=status.HTTP_422_UNPROCESSABLE_CONTENT
+            )
